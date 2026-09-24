@@ -37,6 +37,7 @@ uuid = { version = "1.18.1", features = [
   "v7",
   "serde",
 ], default-features = false }
+regex = "1.13.1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -61,7 +62,7 @@ diesel = { version = "2.2.12", features = [
   "serde_json",
 ] }
 dotenv = "0.15.0"
-regex = "1.11.2"
+regex = "1.13.1"
 serde = "1.0.226"
 base64 = "0.22.1"
 serde_json = "1.0.145"

@@ -8,7 +8,7 @@ pub struct Name {
 }
 
 #[derive(Debug)]
-enum NameError {
+pub enum NameError {
     Empty,
     HasSpaces,
     MaxLength {
@@ -20,8 +20,12 @@ enum NameError {
 const MAX_LENGTH: usize = 255;
 
 impl Name {
-    pub fn new(value: String) -> Self {
-        Self { value }
+    pub fn new(value: String) -> Result<Self, NameError> {
+        Self::ensure_not_empty(&value)?;
+        Self::ensure_has_no_spaces(&value)?;
+        Self::ensure_max_length(&value)?;
+
+        Ok(Self { value })
     }
 
     fn ensure_not_empty(value: &str) -> Result<(), NameError> {
@@ -76,5 +80,38 @@ impl DomainError for NameError {
             NameError::HasSpaces => "NAME::HAS_SPACES",
             NameError::MaxLength { .. } => "NAME::MAX_LENGTH",
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn name_is_not_empty() {
+        let result = Name::new("".to_owned());
+
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn name_is_not_has_spaces() {
+        let result = Name::new(" ".to_owned());
+
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn name_is_not_max_length() {
+        let result = Name::new("a".repeat(MAX_LENGTH + 1));
+
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn name_is_valid() {
+        let result = Name::new("a".repeat(MAX_LENGTH));
+
+        assert!(result.is_ok());
     }
 }
