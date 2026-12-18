@@ -1,4 +1,2 @@
-mod image_uuid;
-mod name;
-mod product;
-mod product_code;
+mod entities;
+mod value_objects;

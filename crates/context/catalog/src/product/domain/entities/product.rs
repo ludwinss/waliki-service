@@ -1,8 +1,6 @@
 #![allow(dead_code)]
-use crate::product::domain::image_uuid::ImageUuid;
 
-use super::name::Name;
-use super::product_code::ProductCode;
+use crate::product::domain::value_objects::{ImageUuid, Name, ProductCode};
 
 pub struct Product {
     code: ProductCode,
