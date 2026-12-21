@@ -4,8 +4,9 @@ use uuid::{Uuid as UuidValue, Version};
 
 use crate::DomainError;
 
+#[derive(Debug, PartialEq)]
 pub struct Uuid {
-    val: UuidValue,
+    value: UuidValue,
 }
 
 #[derive(Debug)]
@@ -15,15 +16,21 @@ pub enum UuidError {
 }
 
 impl Uuid {
+    pub fn generate_v7() -> Self {
+        Self {
+            value: UuidValue::now_v7(),
+        }
+    }
+
     pub fn from(uuid: &str) -> Result<Self, UuidError> {
         let uuid_parsed = Self::ensure_is_valid(uuid)?;
         Self::ensure_is_v7(uuid)?;
 
-        Ok(Self { val: uuid_parsed })
+        Ok(Self { value: uuid_parsed })
     }
 
     pub fn value(&self) -> UuidValue {
-        self.val
+        self.value
     }
 
     fn ensure_is_valid(value: &str) -> Result<UuidValue, UuidError> {
@@ -86,5 +93,27 @@ mod tests {
         let result = Uuid::from("01a0688f-6fd1-74e7-a842-b880ff8cca39");
 
         assert!(result.is_ok());
+    }
+
+    #[test]
+    fn generate_v7_should_return_v7_uuid() {
+        let id = Uuid::generate_v7();
+
+        assert_eq!(id.value().get_version().unwrap(), Version::SortRand);
+    }
+
+    #[test]
+    fn generate_v7_should_return_non_nil_value() {
+        let id = Uuid::generate_v7();
+
+        assert!(!id.value().is_nil());
+    }
+
+    #[test]
+    fn generate_v7_should_return_differents_uuid() {
+        let first = Uuid::generate_v7();
+        let second = Uuid::generate_v7();
+
+        assert_ne!(first, second);
     }
 }
