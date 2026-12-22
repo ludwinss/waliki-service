@@ -1,3 +1,5 @@
+pub mod aggregate_root;
+pub mod domain_event;
 pub mod errors;
 pub mod money;
 pub mod quantity;
