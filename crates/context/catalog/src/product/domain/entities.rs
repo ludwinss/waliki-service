@@ -1,4 +1,4 @@
 mod product;
-mod product_variant;
+mod variant;
 
-pub(super) use product_variant::ProductVariant;
+pub(super) use variant::Variant;

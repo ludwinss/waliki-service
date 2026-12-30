@@ -6,7 +6,7 @@ edition.workspace = true
 [dependencies]
 uuid.workspace = true
 anyhow.workspace = true
-rust_decimal = "1.43.0"
+rust_decimal.workspace = true
 
 [lints]
 workspace = true

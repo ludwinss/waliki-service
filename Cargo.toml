@@ -39,6 +39,7 @@ uuid = { version = "1.18.1", features = [
   "std",
 ], default-features = false }
 regex = "1.13.1"
+rust_decimal = "1.43.0"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

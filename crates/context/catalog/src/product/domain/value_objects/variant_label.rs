@@ -25,6 +25,10 @@ impl VariantLabel {
         })
     }
 
+    pub fn value(&self) -> &str {
+        &self.value
+    }
+
     fn ensure_not_empty(value: &str) -> Result<(), VariantLabelError> {
         if value.is_empty() {
             return Err(VariantLabelError::Empty);

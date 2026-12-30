@@ -1,5 +1,7 @@
 #![allow(dead_code)]
-pub enum VarianKind {
+
+#[derive(Debug, PartialEq, Clone)]
+pub enum VariantKind {
     SizeLetter,
     SizeNumber,
     Volume,
