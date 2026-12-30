@@ -25,6 +25,7 @@ pub enum ProductError {
     NoVariants,
     DuplicateVariantLabel,
     NoActiveVariants,
+    InvalidCategory,
 }
 
 impl Product {
@@ -65,6 +66,23 @@ impl Product {
 
         Ok(())
     }
+
+    fn ensure_valid_category(
+        category: Option<&str>,
+        allowed_categories: &[String],
+    ) -> Result<(), ProductError> {
+        if category.is_none() {
+            return Ok(());
+        }
+
+        for allow_category in allowed_categories {
+            if allow_category == category.unwrap() {
+                return Ok(());
+            }
+        }
+
+        Err(ProductError::InvalidCategory)
+    }
 }
 
 impl std::fmt::Display for ProductError {
@@ -75,6 +93,9 @@ impl std::fmt::Display for ProductError {
                 write!(f, "Product cannot have duplicate variant labels")
             }
             Self::NoActiveVariants => write!(f, "Product must have at least one active variant"),
+            Self::InvalidCategory => {
+                write!(f, "Product category must belong to the venture categories")
+            }
         }
     }
 }
@@ -87,6 +108,7 @@ impl DomainError for ProductError {
             Self::NoVariants => "PRODUCT::NO_VARIANTS",
             Self::DuplicateVariantLabel => "PRODUCT::DUPLICATE_VARIANT_LABEL",
             Self::NoActiveVariants => "PRODUCT::NO_ACTIVE_VARIANTS",
+            Self::InvalidCategory => "PRODUCT::INVALID_CATEGORY",
         }
     }
 }
@@ -173,5 +195,30 @@ mod tests {
             Product::ensure_at_least_one_active_variant(&variants),
             Ok(())
         );
+    }
+    #[test]
+    fn should_reject_category_not_allowed() {
+        let result = Product::ensure_valid_category(
+            Some("ALIMENTOS"),
+            &["ROPA".to_string(), "CALZADO".to_string()],
+        );
+
+        assert_eq!(result, Err(ProductError::InvalidCategory));
+    }
+    #[test]
+    fn should_accept_allowed_category() {
+        let result = Product::ensure_valid_category(
+            Some("ROPA"),
+            &["ROPA".to_string(), "CALZADO".to_string()],
+        );
+
+        assert_eq!(result, Ok(()));
+    }
+    #[test]
+    fn should_accept_product_without_category() {
+        let result =
+            Product::ensure_valid_category(None, &["ROPA".to_string(), "CALZADO".to_string()]);
+
+        assert_eq!(result, Ok(()));
     }
 }
